@@ -48,8 +48,8 @@ const heroSlides = [
   },
   {
     tag: "Cybersecurity", kicker: "Threat Lock", title: "Protect What You Build",
-    body: "The Threat Lock cybersecurity ecosystem helps safeguard your organisation’s websites and digital infrastructure.",
-    cta: "Explore Threat Lock", href: "/services#cybersecurity", image: techGuruShowcase,
+    body: "Threat Lock detects threats, blocks attacks and helps keep your website safe around the clock.",
+    cta: "Visit Threat Lock", href: "https://threatlock.techhubafrica.org/", external: true, image: techGuruShowcase,
     stat: { k: "05", v: "Security" },
   },
 ];
@@ -853,6 +853,34 @@ const Index = () => (
     <main>
       <Hero />
       <Marquee text="Connecting Innovators · Fostering Talent · Showcasing Excellence" />
+      <section className="relative overflow-hidden bg-primary px-5 py-16 text-primary-foreground sm:px-6 sm:py-20 lg:px-10 lg:py-24">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(300px,430px)] lg:gap-16">
+          <div>
+            <span className="eyebrow text-accent">Website Security · Threat Lock</span>
+            <h2 className="mt-5 max-w-3xl text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl">
+              Lock out the threats. <span className="font-light italic text-accent">Protect what matters.</span>
+            </h2>
+            <p className="mt-6 max-w-2xl text-base leading-relaxed text-primary-foreground/75 sm:text-lg">
+              Threat Lock detects threats, blocks attacks and helps keep your website safe around the clock.
+            </p>
+            <a
+              href="https://threatlock.techhubafrica.org/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-magnetic mt-8 inline-flex items-center gap-3 rounded-full bg-accent px-8 py-4 text-xs font-bold uppercase tracking-[0.22em] text-accent-foreground transition-colors hover:bg-background hover:text-foreground"
+            >
+              Visit Threat Lock <ArrowUpRight className="h-4 w-4" />
+            </a>
+          </div>
+          <img
+            src="/threat-lock-promo.png"
+            alt="Threat Lock website security: threat detection, attack prevention, a security dashboard, and easy integration."
+            loading="lazy"
+            decoding="async"
+            className="mx-auto w-full max-w-[430px] rounded-3xl border border-white/15 bg-white p-2 shadow-2xl"
+          />
+        </div>
+      </section>
       <VisionMission />
       <Services />
       <AwardsRecognition />
