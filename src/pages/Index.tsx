@@ -854,14 +854,14 @@ const Index = () => (
       <Hero />
       <Marquee text="Connecting Innovators · Fostering Talent · Showcasing Excellence" />
       <VisionMission />
-      <section className="relative overflow-hidden bg-primary px-5 py-16 text-primary-foreground sm:px-6 sm:py-20 lg:px-10 lg:py-24">
+      <section className="relative overflow-hidden border-y border-border/60 bg-cream px-5 py-16 text-foreground sm:px-6 sm:py-20 lg:px-10 lg:py-24">
         <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(300px,430px)] lg:gap-16">
           <div>
             <span className="eyebrow text-accent">Website Security · Threat Lock</span>
             <h2 className="mt-5 max-w-3xl text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl">
               Lock out the threats. <span className="font-light italic text-accent">Protect what matters.</span>
             </h2>
-            <p className="mt-6 max-w-2xl text-base leading-relaxed text-primary-foreground/75 sm:text-lg">
+            <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
               Threat Lock detects threats, blocks attacks and helps keep your website safe around the clock.
             </p>
             <a
