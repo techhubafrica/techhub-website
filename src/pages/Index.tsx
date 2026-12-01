@@ -853,6 +853,7 @@ const Index = () => (
     <main>
       <Hero />
       <Marquee text="Connecting Innovators · Fostering Talent · Showcasing Excellence" />
+      <VisionMission />
       <section className="relative overflow-hidden bg-primary px-5 py-16 text-primary-foreground sm:px-6 sm:py-20 lg:px-10 lg:py-24">
         <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(300px,430px)] lg:gap-16">
           <div>
@@ -881,7 +882,6 @@ const Index = () => (
           />
         </div>
       </section>
-      <VisionMission />
       <Services />
       <AwardsRecognition />
       <ClientShowcase
