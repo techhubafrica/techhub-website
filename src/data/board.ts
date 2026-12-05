@@ -7,18 +7,18 @@ import { boardPortraits } from "@/assets/board";
 export const advisoryBoard = [
   {
     name: "Mavis Leonards", photo: boardPortraits.mavis,
-    role: "CEO, Global Sky Limited",
-    bio: "Mavis Leonards leads Global Sky Limited, delivering high-technology security solutions with a vision of enhancing global security through world-class systems.",
+    role: "CEO, Genesics and Global Sky Limited",
+    bio: "Mavis Leonards is a trailblazer in the technology and security industry, driving innovative, high-tech solutions to enhance global security and establish her companies as industry leaders.",
   },
   {
     name: "Etta Mosore", photo: boardPortraits.etta,
-    role: "Senior Associate, Lithur Brew and Company",
-    bio: "Etta Mosore brings legal and public-sector expertise spanning telecommunications, broadcasting, aviation and human rights. She was part of the team in the Maritime Boundary case between Ghana and Côte d’Ivoire.",
+    role: "Acting Deputy Director-General, National Communications Authority, Ghana",
+    bio: "Etta Mosore is a public-sector leader serving as Acting Deputy Director-General of Ghana’s National Communications Authority.",
   },
   {
     name: "Gertrude Gyasi", photo: boardPortraits.gertrude,
-    role: "Advisory Board Member",
-    bio: "Gertrude Gyasi brings non-technical expertise, a commitment to excellence and a track record of asking tough questions and thinking outside the box to push boundaries.",
+    role: "CEO, Governor’s Kitchen",
+    bio: "Gertrude Gyasi excels in non-technical leadership, asking tough questions and pushing boundaries. She spearheads grassroots initiatives at Tech Hub Africa, aligning her commitment to excellence with the company’s vision.",
   },
   {
     name: "Mr. Joseph Annan", photo: boardPortraits.joseph,
