@@ -691,6 +691,40 @@ const StartupIncubation = () => (
   </section>
 );
 
+const BlackLoveLinkFeature = () => (
+  <section className="relative overflow-hidden bg-[#0b0b0b] px-5 py-16 text-white sm:px-6 sm:py-20 lg:px-10 lg:py-24">
+    <div className="pointer-events-none absolute -left-28 -top-28 h-96 w-96 rounded-full bg-accent/15 blur-3xl" />
+    <div className="relative mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(320px,500px)] lg:gap-16">
+      <div>
+        <span className="eyebrow text-accent">A Community from The Hub</span>
+        <h2 className="mt-5 max-w-3xl font-display text-4xl font-extrabold leading-[0.98] tracking-tight sm:text-5xl lg:text-6xl">
+          Find your match. <span className="font-light italic text-accent">Build something real.</span>
+        </h2>
+        <p className="mt-6 max-w-2xl text-base leading-relaxed text-white/75 sm:text-lg">
+          Discover meaningful connections with Black singles who are serious about love and companionship.
+        </p>
+        <a
+          href="https://www.blacklovelink.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn-magnetic mt-8 inline-flex items-center gap-3 rounded-full bg-accent px-8 py-4 text-xs font-bold uppercase tracking-[0.22em] text-accent-foreground transition-colors hover:bg-white hover:text-foreground"
+        >
+          Visit BlackLoveLink <ArrowUpRight className="h-4 w-4" />
+        </a>
+      </div>
+      <a href="https://www.blacklovelink.com/" target="_blank" rel="noopener noreferrer" className="mx-auto block w-full max-w-[500px] overflow-hidden rounded-3xl border border-white/15 shadow-2xl transition-transform duration-500 hover:scale-[1.01]">
+        <img
+          src="/black-love-link-promo.png"
+          alt="BlackLoveLink poster promoting dating profiles, discovery and matching, chat, and community."
+          loading="lazy"
+          decoding="async"
+          className="block h-auto w-full"
+        />
+      </a>
+    </div>
+  </section>
+);
+
 /* ============================================================
    PROGRAMS BAND
    ============================================================ */
@@ -891,6 +925,7 @@ const Index = () => (
       />
       <Testimonials />
       <StartupIncubation />
+      <BlackLoveLinkFeature />
 
       <HubCTA />
     </main>
