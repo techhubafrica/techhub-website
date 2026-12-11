@@ -160,30 +160,20 @@ const TeamModal = ({
 
       {/* Dialog Container */}
       <div
-        className="relative z-10 w-full max-w-2xl bg-background rounded-3xl overflow-hidden
-          flex flex-col md:flex-row my-auto max-h-[85vh]
+        className="relative z-10 w-full max-w-4xl bg-background rounded-3xl overflow-y-auto md:overflow-hidden
+          flex flex-col md:flex-row my-auto max-h-[90vh]
           shadow-[0_48px_120px_-20px_hsl(var(--foreground)/0.45),0_0_0_1px_hsl(var(--foreground)/0.15)]"
         style={{ animation: "scale-in-modal 0.35s cubic-bezier(0.16,1,0.3,1) forwards" }}
         onClick={(e) => e.stopPropagation()}
       >
 
-        {/* ── Left: Compact Portrait ─────────────────────────── */}
-        <div className="relative h-[140px] sm:h-[170px] md:h-auto md:w-[220px] shrink-0 bg-primary overflow-hidden">
+        {/* ── Left: Full Portrait ─────────────────────────── */}
+        <div className="relative shrink-0 bg-muted/50 flex items-center justify-center p-4 sm:p-5 md:p-6 md:w-[360px] lg:w-[400px]">
           <img
             src={member.photo}
             alt={`${member.name}, ${member.role} at Tech Hub Africa`}
-            className="absolute inset-0 w-full h-full object-cover object-top"
+            className="w-full max-w-[280px] sm:max-w-[320px] md:max-w-full max-h-[300px] sm:max-h-[340px] md:max-h-[420px] h-auto object-contain rounded-2xl"
           />
-
-          {/* Bottom gradient overlay */}
-          <div className="absolute inset-x-0 bottom-0 p-3.5 bg-gradient-to-t from-black/85 via-black/40 to-transparent md:hidden">
-            <p className="text-[9px] font-extrabold uppercase tracking-[0.25em] text-accent mb-0.5">
-              {member.role}
-            </p>
-            <p className="font-display font-extrabold text-primary-foreground text-base leading-tight">
-              {member.name}
-            </p>
-          </div>
 
           {/* Number badge */}
           <div className="absolute top-3 left-3">
@@ -427,12 +417,12 @@ const MeetTheTeam = () => {
                   />
 
                   {/* Portrait Container */}
-                  <div className="relative aspect-[3/3.6] w-full overflow-hidden bg-muted">
+                  <div className="relative aspect-square w-full overflow-hidden bg-muted/40">
                     <img
                       src={m.photo}
                       alt={`${m.name}, ${m.role} at Tech Hub Africa`}
                       loading="lazy"
-                      className="absolute inset-0 w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700 ease-out"
+                      className="absolute inset-0 w-full h-full object-contain group-hover:scale-105 transition-transform duration-700 ease-out"
                     />
 
                     {/* Number Badge */}
@@ -513,7 +503,7 @@ const MeetTheTeam = () => {
             <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
               {advisoryBoard.map((member) => (
                 <article key={member.name} className="art-card rounded-lg overflow-hidden">
-                  <img src={member.photo} alt={member.name} loading="lazy" className="aspect-square w-full object-cover object-top" />
+                  <img src={member.photo} alt={member.name} loading="lazy" className="aspect-square w-full bg-muted/40 object-contain" />
                   <div className="p-6">
                     <h4 className="font-display text-xl font-bold">{member.name}</h4>
                     <p className="mt-2 text-sm font-medium text-accent">{member.role}</p>
