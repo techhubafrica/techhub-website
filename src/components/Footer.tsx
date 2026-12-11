@@ -113,8 +113,8 @@ const Footer = () => (
             </a>
           </li>
           <li>
-            <a href="mailto:hr@techhubafrica.org" className="hover:text-amber-300 transition-colors">
-              hr@techhubafrica.org
+            <a href="mailto:info@techhubafrica.org" className="hover:text-amber-300 transition-colors">
+              info@techhubafrica.org
             </a>
           </li>
           <li className="leading-relaxed text-white/70">
