@@ -123,18 +123,18 @@ const Footer = () => (
             Accra, Ghana
           </li>
         </ul>
-        <div className="inline-flex w-fit max-w-full flex-wrap items-center gap-2 px-3 py-2 rounded-xl border border-white/70 bg-white/95 backdrop-blur-xl shadow-lg shadow-black/15">
+        <div className="inline-flex w-fit max-w-full flex-nowrap items-center gap-0.5 sm:gap-1.5 px-1.5 py-1.5 sm:px-2.5 sm:py-2 rounded-xl border border-white/70 bg-white/95 backdrop-blur-xl shadow-lg shadow-black/15">
           {socials.map(({ Icon, name, color, href }) => (
             <a
               key={name}
               href={href}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-10 h-10 shrink-0 flex items-center justify-center rounded-sm hover:bg-black/5 transition-colors"
+              className="w-8 h-8 sm:w-9 sm:h-9 shrink-0 flex items-center justify-center rounded-sm hover:bg-black/5 transition-colors"
               aria-label={name}
               title={name}
             >
-              <Icon className="w-5 h-5" style={{ color }} />
+              <Icon className="w-[18px] h-[18px] sm:w-5 sm:h-5" style={{ color }} />
             </a>
           ))}
         </div>
