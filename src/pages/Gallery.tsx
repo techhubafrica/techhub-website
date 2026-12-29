@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Calendar, Camera, Images, MapPin } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Calendar, Camera, MapPin } from "lucide-react";
 import { Link, useSearchParams } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -31,11 +31,6 @@ const Gallery = () => {
   const allDisplayedImages: GalleryItem[] = useMemo(
     () => visibleCollections.flatMap((c) => c.images),
     [visibleCollections]
-  );
-
-  const totalPhotoCount = useMemo(
-    () => collections.reduce((sum, c) => sum + c.images.length, 0),
-    [collections]
   );
 
   // Offset per collection so every image in "All Years" opens the right lightbox index
@@ -132,15 +127,6 @@ const Gallery = () => {
                   }`}
                 >
                   <span>{col.year}</span>
-                  <span
-                    className={`rounded-full px-2 py-0.5 text-[11px] font-bold leading-none ${
-                      selected
-                        ? "bg-accent-foreground/20 text-accent-foreground"
-                        : "bg-foreground/10 text-foreground/70"
-                    }`}
-                  >
-                    {col.images.length}
-                  </span>
                 </button>
               );
             })}
@@ -156,15 +142,6 @@ const Gallery = () => {
               }`}
             >
               <span>All Years</span>
-              <span
-                className={`rounded-full px-2 py-0.5 text-[11px] font-bold leading-none ${
-                  isAll
-                    ? "bg-accent-foreground/20 text-accent-foreground"
-                    : "bg-foreground/10 text-foreground/70"
-                }`}
-              >
-                {totalPhotoCount}
-              </span>
             </button>
           </div>
 
@@ -179,11 +156,6 @@ const Gallery = () => {
                 <span className="inline-flex items-center gap-2">
                   <MapPin className="h-4 w-4 text-accent" />
                   {activeCollection.location}
-                </span>
-                <span className="inline-flex items-center gap-2">
-                  <Images className="h-4 w-4 text-accent" />
-                  {activeCollection.images.length}{" "}
-                  {activeCollection.images.length === 1 ? "photograph" : "photographs"}
                 </span>
               </div>
               {activeCollection.eventUrl && (
@@ -217,9 +189,6 @@ const Gallery = () => {
                         </h2>
                       </div>
                       <div className="flex items-center gap-3">
-                        <span className="text-sm text-muted-foreground">
-                          {col.images.length} photos
-                        </span>
                         {col.eventUrl && (
                           <Button asChild variant="outline" size="sm">
                             <a href={col.eventUrl} target="_blank" rel="noopener noreferrer">
