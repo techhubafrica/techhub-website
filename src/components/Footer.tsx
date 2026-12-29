@@ -68,13 +68,13 @@ const Footer = () => (
       </div>
     </div>
 
-    <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-10 sm:gap-12 pb-20">
+    <div className="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-9 sm:gap-12 pb-20">
       {columns.map((col) => (
-        <div key={col.title}>
-          <h4 className="font-display font-bold text-amber-300 uppercase text-[11px] tracking-[0.3em] mb-8">
+        <div key={col.title} className="min-w-0">
+          <h4 className="font-display font-bold text-amber-300 uppercase text-[11px] tracking-[0.22em] sm:tracking-[0.3em] mb-5 sm:mb-8">
             {col.title}
           </h4>
-          <ul className="space-y-4 text-sm font-medium text-white/80">
+          <ul className="space-y-3 sm:space-y-4 text-[13px] sm:text-sm font-medium text-white/80 break-words">
             {col.links.map((link) => (
               <li key={link.label}>
                 {link.external ? (
@@ -97,11 +97,11 @@ const Footer = () => (
         </div>
       ))}
 
-      <div id="contact" className="scroll-mt-24 min-w-0 sm:col-span-2 md:col-span-1">
-        <h4 className="font-display font-bold text-amber-300 uppercase text-[11px] tracking-[0.3em] mb-8">
+      <div id="contact" className="scroll-mt-24 min-w-0">
+        <h4 className="font-display font-bold text-amber-300 uppercase text-[11px] tracking-[0.22em] sm:tracking-[0.3em] mb-5 sm:mb-8">
           Contact
         </h4>
-        <ul className="space-y-3 text-sm font-medium text-white/80 mb-8">
+        <ul className="space-y-3 text-[13px] sm:text-sm font-medium text-white/80 mb-6 sm:mb-8 break-words">
           <li>
             <a href="tel:+233550425321" className="hover:text-amber-300 transition-colors">
               +233 550 425 321
@@ -113,7 +113,7 @@ const Footer = () => (
             </a>
           </li>
           <li>
-            <a href="mailto:info@techhubafrica.org" className="hover:text-amber-300 transition-colors">
+            <a href="mailto:info@techhubafrica.org" className="break-all hover:text-amber-300 transition-colors">
               info@techhubafrica.org
             </a>
           </li>
