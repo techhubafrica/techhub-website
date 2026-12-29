@@ -151,7 +151,7 @@ const Footer = () => {
     </div>
 
     <div className="border-t border-white/15">
-      <div className="max-w-7xl mx-auto px-6 py-8 flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] font-bold uppercase tracking-[0.25em] text-white/60">
+      <div className="max-w-7xl mx-auto px-6 py-8 flex flex-col md:flex-row justify-between items-center text-center md:text-left gap-4 text-[10px] font-bold uppercase tracking-[0.25em] text-white/60">
         <p>© 2026 Tech Hub Africa LLC — All rights reserved.</p>
         <p>Designed with pride in Africa</p>
       </div>
