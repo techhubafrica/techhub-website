@@ -55,20 +55,16 @@ const columns: {
 ];
 
 const Footer = () => (
-  <footer className="relative bg-[#028043] text-white pt-20 overflow-hidden">
-    <div className="max-w-7xl mx-auto px-6 mb-12">
-      <div className="inline-block mb-2">
-        <div
-          className="inline-flex items-center justify-center px-7 py-4.5 rounded-2xl border border-white/70 bg-white/85 backdrop-blur-xl shadow-lg shadow-black/15 transition-all duration-300 hover:bg-white/95 hover:shadow-xl hover:border-white/90"
-        >
-          <Link to="/" aria-label="Tech Hub Africa home" className="inline-block transition-transform duration-300 hover:scale-[1.02]">
-            <Logo size="lg" onDark={false} />
-          </Link>
-        </div>
+  <footer className="relative bg-[#028043] text-white overflow-hidden">
+    <div className="bg-primary border-t border-foreground/10">
+      <div className="max-w-7xl mx-auto px-6 py-5 sm:py-6 flex justify-center">
+        <Link to="/" aria-label="Tech Hub Africa home" className="inline-flex items-center justify-center transition-transform duration-300 hover:scale-[1.02]">
+          <Logo size="md" onDark={false} className="h-14 sm:h-16" />
+        </Link>
       </div>
     </div>
 
-    <div className="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-9 sm:gap-12 pb-20">
+    <div className="max-w-7xl mx-auto px-6 pt-8 sm:pt-12 pb-12 sm:pb-16 grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-9 sm:gap-12">
       {columns.map((col) => (
         <div key={col.title} className="min-w-0">
           <h4 className="font-display font-bold text-amber-300 uppercase text-[11px] tracking-[0.22em] sm:tracking-[0.3em] mb-5 sm:mb-8">
