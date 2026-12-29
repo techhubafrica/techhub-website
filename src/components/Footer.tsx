@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import type { SVGProps } from "react";
 import { Linkedin, Youtube, Facebook } from "lucide-react";
 import Logo from "@/components/Logo";
@@ -54,15 +54,28 @@ const columns: {
   },
 ];
 
-const Footer = () => (
-  <footer className="relative bg-[#028043] text-white overflow-hidden">
-    <div className="bg-primary border-t border-foreground/10">
-      <div className="max-w-7xl mx-auto px-6 py-5 sm:py-6 flex justify-center">
-        <Link to="/" aria-label="Tech Hub Africa home" className="inline-flex items-center justify-center transition-transform duration-300 hover:scale-[1.02]">
-          <Logo size="md" onDark={false} className="h-14 sm:h-16" />
-        </Link>
+const whiteLogoBandRoutes = new Set([
+  "/portfolio",
+  "/thehub",
+  "/gallery",
+  "/media",
+  "/csr",
+]);
+
+const Footer = () => {
+  const { pathname } = useLocation();
+  const normalizedPath = pathname.toLowerCase().replace(/\/+$/, "") || "/";
+  const useWhiteLogoBand = whiteLogoBandRoutes.has(normalizedPath);
+
+  return (
+    <footer className="relative bg-[#028043] text-white overflow-hidden">
+      <div className={useWhiteLogoBand ? "bg-background" : "bg-primary border-t border-foreground/10"}>
+        <div className="max-w-7xl mx-auto px-6 py-5 sm:py-6 flex justify-center">
+          <Link to="/" aria-label="Tech Hub Africa home" className="inline-flex items-center justify-center transition-transform duration-300 hover:scale-[1.02]">
+            <Logo size="md" onDark={false} className="h-14 sm:h-16" />
+          </Link>
+        </div>
       </div>
-    </div>
 
     <div className="max-w-7xl mx-auto px-6 pt-8 sm:pt-12 pb-12 sm:pb-16 grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-9 sm:gap-12">
       {columns.map((col) => (
@@ -143,7 +156,8 @@ const Footer = () => (
         <p>Designed with pride in Africa</p>
       </div>
     </div>
-  </footer>
-);
+    </footer>
+  );
+};
 
 export default Footer;
