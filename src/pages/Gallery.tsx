@@ -195,22 +195,6 @@ const Gallery = () => {
               )}
             </div>
           )}
-
-          {/* Tech4ALL banner strip */}
-          <div className="mt-8 border-y border-border py-6 flex flex-wrap items-center justify-between gap-5">
-            <h2 className="font-display text-lg font-semibold">
-              Tech4ALL student &amp; campus photographs
-            </h2>
-            <Button asChild variant="outline">
-              <a
-                href="https://tech4all.techhubafrica.org/gallery"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                View Tech4ALL gallery <ArrowUpRight />
-              </a>
-            </Button>
-          </div>
         </section>
 
         <section
