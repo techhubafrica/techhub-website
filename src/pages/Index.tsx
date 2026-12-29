@@ -29,8 +29,8 @@ const heroSlides = [
     stat: { k: "01", v: "Community" },
   },
   {
-    tag: "Connected Workplace", kicker: "Corporate Intranet", title: "Your Teams, Connected",
-    body: "Bring company knowledge, employee communication and everyday workflows together in a corporate intranet.",
+    tag: "Connected Workplace", kicker: "SmartWork", title: "Your Teams, Connected",
+    body: "Bring company knowledge, employee communication and everyday workflows together in SmartWork.",
     cta: "Connect Your Workplace", href: "/services#productivity", image: techGuruNetworking,
     stat: { k: "02", v: "Workplace" },
   },
@@ -171,7 +171,7 @@ const Hero = () => {
                   style={{
                     transform: isActive ? "scale(1.14)" : "scale(1.02)",
                     transition: "transform 9s cubic-bezier(0.22,0.61,0.36,1)",
-                    filter: "brightness(1.1) saturate(1.06)",
+                    filter: "brightness(0.82) contrast(1.04) saturate(1.04)",
                   }}
                   loading={i === 0 ? "eager" : "lazy"}
                   decoding={i === 0 ? "sync" : "async"}
@@ -184,15 +184,17 @@ const Hero = () => {
         })}
       </div>
 
-      {/* Softer left scrim keeps copy clear while letting the photos feel bright. */}
+      {/* Dark shadow overlay & directional scrims so white text stays crisp over bright photos */}
+      <div className="absolute inset-0 z-[2] pointer-events-none bg-black/25" />
       <div
-        className="absolute inset-0 z-[1] pointer-events-none"
+        className="absolute inset-0 z-[2] pointer-events-none"
         style={{
           background:
-            "linear-gradient(105deg, hsl(0 0% 0% / 0.4) 0%, hsl(0 0% 0% / 0.24) 35%, hsl(0 0% 0% / 0.06) 60%, transparent 80%)",
+            "linear-gradient(105deg, hsl(0 0% 0% / 0.72) 0%, hsl(0 0% 0% / 0.50) 46%, hsl(0 0% 0% / 0.28) 78%, hsl(0 0% 0% / 0.18) 100%)",
         }}
       />
-      <div className="absolute inset-x-0 bottom-0 h-80 z-[1] pointer-events-none bg-gradient-to-t from-black/55 via-black/25 to-transparent" />
+      <div className="absolute inset-x-0 top-0 h-32 z-[2] pointer-events-none bg-gradient-to-b from-black/35 to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 h-96 z-[2] pointer-events-none bg-gradient-to-t from-black/80 via-black/45 to-transparent" />
 
       {/* amber ambient glow — position driven by CSS vars */}
       <div
@@ -232,7 +234,7 @@ const Hero = () => {
 
         {/* Chapter label */}
         <div className="flex items-center gap-5 mb-7 sm:mb-auto">
-          <div className="inline-flex items-center gap-3 pl-3 pr-4 py-1.5 rounded-full border border-white/12 bg-white/5 backdrop-blur-sm">
+          <div className="inline-flex items-center gap-3 pl-3 pr-4 py-1.5 rounded-full border border-white/20 bg-black/40 backdrop-blur-sm">
             <span className="relative flex w-1.5 h-1.5">
               <span className="animate-ping absolute h-full w-full rounded-full bg-accent opacity-60" />
               <span className="relative w-1.5 h-1.5 rounded-full bg-accent" />
@@ -315,17 +317,27 @@ const Hero = () => {
           <div className="hero-trust-strip">
             <div className="trust-item">
               <span className="font-display font-black text-amber-300 text-lg" style={{ textShadow: "0 1px 8px hsl(0 0% 0% / 0.7)" }}>CRM</span>
-              <span className="text-[8px] uppercase tracking-[0.3em] text-white/80 font-extrabold" style={{ textShadow: "0 1px 6px hsl(0 0% 0% / 0.7)" }}>Customer Platforms</span>
+              <span className="text-[8px] uppercase tracking-[0.3em] text-white/85 font-extrabold" style={{ textShadow: "0 1px 6px hsl(0 0% 0% / 0.7)" }}>Customer Platforms</span>
             </div>
             <div className="trust-divider" />
             <div className="trust-item">
-              <span className="font-display font-black text-amber-300 text-lg" style={{ textShadow: "0 1px 8px hsl(0 0% 0% / 0.7)" }}>Intranet</span>
-              <span className="text-[8px] uppercase tracking-[0.3em] text-white/80 font-extrabold" style={{ textShadow: "0 1px 6px hsl(0 0% 0% / 0.7)" }}>Connected Teams</span>
+              <span className="font-display font-black text-amber-300 text-lg" style={{ textShadow: "0 1px 8px hsl(0 0% 0% / 0.7)" }}>SmartWork</span>
+              <span className="text-[8px] uppercase tracking-[0.3em] text-white/85 font-extrabold" style={{ textShadow: "0 1px 6px hsl(0 0% 0% / 0.7)" }}>Connected Teams</span>
             </div>
+            <div className="trust-divider" />
+            <a
+              href="https://threatlock.techhubafrica.org/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="trust-item group transition-opacity hover:opacity-90"
+            >
+              <span className="font-display font-black text-amber-300 text-lg group-hover:underline" style={{ textShadow: "0 1px 8px hsl(0 0% 0% / 0.7)" }}>Threat Lock</span>
+              <span className="text-[8px] uppercase tracking-[0.3em] text-white/85 font-extrabold" style={{ textShadow: "0 1px 6px hsl(0 0% 0% / 0.7)" }}>Cybersecurity</span>
+            </a>
             <div className="trust-divider" />
             <div className="trust-item">
               <span className="font-display font-black text-amber-300 text-lg" style={{ textShadow: "0 1px 8px hsl(0 0% 0% / 0.7)" }}>10+</span>
-              <span className="text-[8px] uppercase tracking-[0.3em] text-white/80 font-extrabold" style={{ textShadow: "0 1px 6px hsl(0 0% 0% / 0.7)" }}>Countries</span>
+              <span className="text-[8px] uppercase tracking-[0.3em] text-white/85 font-extrabold" style={{ textShadow: "0 1px 6px hsl(0 0% 0% / 0.7)" }}>Countries</span>
             </div>
           </div>
 
@@ -559,7 +571,7 @@ const services = [
   },
   {
     Icon: Users,
-    title: "Corporate Intranet",
+    title: "SmartWork",
     desc: "A secure home for company news, employee directories, shared knowledge and team resources.",
   },
   {

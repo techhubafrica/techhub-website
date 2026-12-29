@@ -48,7 +48,7 @@ const columns: {
       { label: "Hackathon Challenge", href: "https://events.techhubafrica.org", external: true },
       { label: "Tech Hub Academy", href: "https://academy.techhubafrica.org", external: true },
       { label: "Global Metaverse", href: "/metaverse" },
-      { label: "Threat Lock Auditing", href: "/services" },
+      { label: "Threat Lock", href: "https://threatlock.techhubafrica.org/", external: true },
       { label: "Speaking Engagements", href: "/media" },
     ],
   },

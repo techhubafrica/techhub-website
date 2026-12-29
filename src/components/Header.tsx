@@ -13,6 +13,7 @@ const navLinks: { label: string; href: string; external?: boolean }[] = [
   { label: "Media", href: "/media" },
   { label: "Gallery", href: "/gallery" },
   { label: "Tech4All", href: "https://tech4all.techhubafrica.org/", external: true },
+  { label: "Threat Lock", href: "https://threatlock.techhubafrica.org/", external: true },
   { label: "Academy", href: "https://academy.techhubafrica.org", external: true },
   { label: "The Hub", href: "/thehub" },
   { label: "Portfolio", href: "/portfolio" },
@@ -73,7 +74,7 @@ const Header = () => {
             </Link>
 
             <nav
-              className={`hidden xl:flex min-w-0 flex-1 items-center justify-center gap-0 text-[10px] font-bold uppercase tracking-[0.1em] whitespace-nowrap transition-colors duration-500 ${
+              className={`hidden xl:flex min-w-0 flex-1 items-center justify-center gap-0 text-[10px] font-bold uppercase tracking-[0.06em] whitespace-nowrap transition-colors duration-500 ${
                 scrolled ? "text-foreground/70" : "text-foreground/75"
               }`}
             >
