@@ -141,12 +141,12 @@ const Hero = () => {
   return (
     <section
       ref={stageRef}
-      className="hero-stage relative min-h-[100svh] overflow-hidden select-none bg-background text-foreground"
+      className={`hero-stage relative min-h-[100svh] overflow-hidden select-none bg-background text-foreground ${active === 0 ? "hero-new-year" : ""}`}
     >
       {/* ══ FULL-BLEED BACKGROUND SLIDESHOW ══ */}
       <div
-        className={`absolute inset-0 z-0 will-change-transform ${active === 0 ? "bg-[#17221e]" : ""}`}
-        style={{ transform: "translate3d(0, calc(var(--par, 0px) * 0.18), 0)" }}
+        className={`absolute inset-0 z-0 will-change-transform ${active === 0 ? "hero-new-year-background" : ""}`}
+        style={{ transform: active === 0 ? "none" : "translate3d(0, calc(var(--par, 0px) * 0.18), 0)" }}
       >
         {heroSlides.map((s, i) => {
           /* active slide fades in on top; previous slide stays visible underneath; all others hidden */
@@ -191,14 +191,14 @@ const Hero = () => {
         className="absolute inset-0 z-[2] pointer-events-none"
         style={{
           background:
-            active === 0 ? "linear-gradient(90deg, #17221e 0%, #17221e 48%, transparent 52%)" : "linear-gradient(105deg, hsl(0 0% 0% / 0.4) 0%, hsl(0 0% 0% / 0.24) 35%, hsl(0 0% 0% / 0.06) 60%, transparent 80%)",
+            active === 0 ? "none" : "linear-gradient(105deg, hsl(0 0% 0% / 0.4) 0%, hsl(0 0% 0% / 0.24) 35%, hsl(0 0% 0% / 0.06) 60%, transparent 80%)",
         }}
       />
       <div className={`absolute inset-x-0 bottom-0 h-80 z-[1] pointer-events-none bg-gradient-to-t from-black/55 via-black/25 to-transparent ${active === 0 ? "hidden" : ""}`} />
 
       {/* amber ambient glow — position driven by CSS vars */}
       <div
-        className="absolute inset-0 z-[1] pointer-events-none hidden md:block"
+        className={`absolute inset-0 z-[1] pointer-events-none ${active === 0 ? "hidden" : "hidden md:block"}`}
         style={{
           background:
             "radial-gradient(700px circle at var(--hx, 50%) var(--hy, 50%), hsl(28 92% 50% / 0.12), transparent 62%)",
@@ -206,7 +206,7 @@ const Hero = () => {
       />
       {/* fine grain */}
       <div
-        className="absolute inset-0 z-[1] pointer-events-none opacity-[0.04]"
+        className={`absolute inset-0 z-[1] pointer-events-none opacity-[0.04] ${active === 0 ? "hidden" : ""}`}
         style={{
           backgroundImage:
             "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>\")",
@@ -250,7 +250,7 @@ const Hero = () => {
         <div key={slide.title} className={`relative mt-0 sm:mt-12 md:mt-16 ${active === 0 ? "max-w-[500px] lg:max-w-[42%]" : "max-w-[860px]"}`}>
           <div className="flex items-center gap-4 mb-4 sm:mb-6 animate-fade-up">
             <span className="h-px w-10 bg-accent" />
-            <p className="rounded-full border border-white/20 bg-black/55 px-3 py-1 text-[9px] font-black uppercase tracking-[0.32em] text-amber-300 shadow-lg backdrop-blur-sm sm:tracking-[0.5em] md:text-[11px]" style={{ textShadow: "0 1px 8px hsl(0 0% 0% / 0.85)" }}>
+            <p className="hero-kicker rounded-full border border-white/20 bg-black/55 px-3 py-1 text-[9px] font-black uppercase tracking-[0.32em] text-amber-300 shadow-lg backdrop-blur-sm sm:tracking-[0.5em] md:text-[11px]" style={{ textShadow: "0 1px 8px hsl(0 0% 0% / 0.85)" }}>
               {slide.kicker}
             </p>
           </div>

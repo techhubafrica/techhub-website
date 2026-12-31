@@ -583,3 +583,34 @@
     transform: none !important;
   }
 }
+
+/* The New Year slide uses the poster's soft, cool background tones. */
+.hero-new-year-background {
+  background: linear-gradient(180deg, #e9edf2 0%, #e6e7ee 48%, #e3e7ed 100%);
+}
+.hero-new-year {
+  --hero-ink: #152644;
+}
+.hero-new-year [class*="text-white"] {
+  color: var(--hero-ink) !important;
+}
+.hero-new-year [class*="text-amber-300"] {
+  color: #17683d !important;
+}
+.hero-new-year h1,
+.hero-new-year p,
+.hero-new-year span,
+.hero-new-year a {
+  text-shadow: none !important;
+}
+.hero-new-year .hero-kicker {
+  background: rgb(255 255 255 / 0.48);
+  border-color: rgb(21 38 68 / 0.15);
+  box-shadow: none;
+}
+.hero-new-year img[src] {
+  mask-image: linear-gradient(to right, transparent, black 4%);
+}
+@media (max-width: 1023px) {
+  .hero-new-year img[src] { mask-image: none; }
+}
