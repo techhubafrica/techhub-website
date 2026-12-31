@@ -7,10 +7,11 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Logo from "@/components/Logo";
 import {
-  heroAudience, heroCelebration, heroPanel,
+  heroAudience, heroPanel,
   awardTop100, awardWhosWho,
   serviceProgramming, serviceSoftware, serviceWebDesign,
 } from "@/assets/photos";
+import newYear2027 from "@/assets/photos/new-year-2027.png";
 import { techGuruAudience, techGuruShowcase, techGuruNetworking, techGuruPanel } from "@/assets/tech-guru";
 import Marquee from "@/components/Marquee";
 import { Link } from "react-router-dom";
@@ -23,9 +24,9 @@ import ClientShowcase from "@/components/ClientShowcase";
    ============================================================ */
 const heroSlides = [
   {
-    tag: "Community-Focused", kicker: "Community-Focused", title: "One Community. Endless Possibilities.",
-    body: "A growing community of innovators, creators and changemakers working together to make a difference.",
-    cta: "Explore Our Community", href: "/about", image: heroCelebration,
+    tag: "New Year 2027", kicker: "Tech Hub Africa", title: "Welcome 2027",
+    body: "Happy New Year to our partners, innovators, entrepreneurs and the entire tech community. Here is to growth, success and new opportunities.",
+    cta: "Explore Our Community", href: "/about", image: newYear2027,
     stat: { k: "01", v: "Community" },
   },
   {
@@ -144,7 +145,7 @@ const Hero = () => {
     >
       {/* ══ FULL-BLEED BACKGROUND SLIDESHOW ══ */}
       <div
-        className="absolute inset-0 z-0 will-change-transform"
+        className={`absolute inset-0 z-0 will-change-transform ${active === 0 ? "bg-[#17221e]" : ""}`}
         style={{ transform: "translate3d(0, calc(var(--par, 0px) * 0.18), 0)" }}
       >
         {heroSlides.map((s, i) => {
@@ -167,11 +168,11 @@ const Hero = () => {
                 <img
                   src={s.image}
                   alt={`${s.kicker} — ${s.title}`}
-                  className="w-full h-full object-cover"
+                  className={i === 0 ? "hidden lg:block w-[48%] ml-auto h-full object-contain object-right" : "w-full h-full object-cover"}
                   style={{
-                    transform: isActive ? "scale(1.14)" : "scale(1.02)",
+                    transform: i === 0 ? "none" : isActive ? "scale(1.14)" : "scale(1.02)",
                     transition: "transform 9s cubic-bezier(0.22,0.61,0.36,1)",
-                    filter: "brightness(0.82) contrast(1.04) saturate(1.04)",
+                    filter: i === 0 ? "none" : "brightness(0.82) contrast(1.04) saturate(1.04)",
                   }}
                   loading={i === 0 ? "eager" : "lazy"}
                   decoding={i === 0 ? "sync" : "async"}
@@ -190,11 +191,10 @@ const Hero = () => {
         className="absolute inset-0 z-[2] pointer-events-none"
         style={{
           background:
-            "linear-gradient(105deg, hsl(0 0% 0% / 0.72) 0%, hsl(0 0% 0% / 0.50) 46%, hsl(0 0% 0% / 0.28) 78%, hsl(0 0% 0% / 0.18) 100%)",
+            active === 0 ? "linear-gradient(90deg, #17221e 0%, #17221e 48%, transparent 52%)" : "linear-gradient(105deg, hsl(0 0% 0% / 0.4) 0%, hsl(0 0% 0% / 0.24) 35%, hsl(0 0% 0% / 0.06) 60%, transparent 80%)",
         }}
       />
-      <div className="absolute inset-x-0 top-0 h-32 z-[2] pointer-events-none bg-gradient-to-b from-black/35 to-transparent" />
-      <div className="absolute inset-x-0 bottom-0 h-96 z-[2] pointer-events-none bg-gradient-to-t from-black/80 via-black/45 to-transparent" />
+      <div className={`absolute inset-x-0 bottom-0 h-80 z-[1] pointer-events-none bg-gradient-to-t from-black/55 via-black/25 to-transparent ${active === 0 ? "hidden" : ""}`} />
 
       {/* amber ambient glow — position driven by CSS vars */}
       <div
@@ -247,7 +247,7 @@ const Hero = () => {
         </div>
 
         {/* Headline block — keyed for per-slide reveal */}
-        <div key={slide.title} className="relative max-w-[860px] mt-0 sm:mt-12 md:mt-16">
+        <div key={slide.title} className={`relative mt-0 sm:mt-12 md:mt-16 ${active === 0 ? "max-w-[500px] lg:max-w-[42%]" : "max-w-[860px]"}`}>
           <div className="flex items-center gap-4 mb-4 sm:mb-6 animate-fade-up">
             <span className="h-px w-10 bg-accent" />
             <p className="rounded-full border border-white/20 bg-black/55 px-3 py-1 text-[9px] font-black uppercase tracking-[0.32em] text-amber-300 shadow-lg backdrop-blur-sm sm:tracking-[0.5em] md:text-[11px]" style={{ textShadow: "0 1px 8px hsl(0 0% 0% / 0.85)" }}>
@@ -310,8 +310,17 @@ const Hero = () => {
           </div>
         </div>
 
+        {active === 0 && (
+          <img
+            src={newYear2027}
+            alt="Tech Hub Africa wishes the community a Happy New Year 2027."
+            className="mx-auto mt-8 block w-full max-w-[420px] rounded-lg lg:hidden"
+            decoding="async"
+          />
+        )}
+
         {/* ══ BOTTOM BAR — trust strip + index ladder + stat ══ */}
-        <div className="mt-auto pt-6 sm:pt-12 flex flex-col gap-5 sm:gap-8">
+        <div className={`mt-auto pt-6 sm:pt-12 flex flex-col gap-5 sm:gap-8 ${active === 0 ? "lg:max-w-[42%]" : ""}`}>
 
           {/* Trust metrics */}
           <div className="hero-trust-strip">
@@ -382,7 +391,7 @@ const Hero = () => {
             </div>
 
             {/* Stat plate + scroll cue */}
-            <div className="hidden sm:flex items-end gap-6 shrink-0">
+            <div className={`${active === 0 ? "hidden" : "hidden sm:flex"} items-end gap-6 shrink-0`}>
               <div className="relative px-7 py-5 border border-white/10 bg-white/5 backdrop-blur-md">
                 <span className="absolute -top-px -left-px w-2.5 h-2.5 border-t border-l border-accent" />
                 <span className="absolute -bottom-px -right-px w-2.5 h-2.5 border-b border-r border-accent" />
